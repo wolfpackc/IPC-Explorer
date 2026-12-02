@@ -1,0 +1,129 @@
+<UserControl x:Class="IpcExplorer.UI.SettingsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:IpcExplorer.UI">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabecera -->
+        <StackPanel Grid.Row="0" Margin="20,14,20,6">
+            <DockPanel x:Name="HeaderBlock">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                    <TextBlock x:Name="SnapshotText" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Button x:Name="ReloadButton" Content="Releer del sistema"/>
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock x:Name="TitleText" Style="{StaticResource H1}"/>
+                    <TextBlock x:Name="SubtitleText" Style="{StaticResource MutedText}" Margin="0,4,0,0" MaxWidth="980" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </DockPanel>
+            <ui:AdminBanner Margin="0,10,0,0"/>
+            <DockPanel Margin="0,4,0,0">
+                <CheckBox x:Name="RiskyOnly" DockPanel.Dock="Right" Content="Solo valores de riesgo" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                <CheckBox x:Name="HideUnavailable" DockPanel.Dock="Right" Content="Ocultar no disponibles" IsChecked="True" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                <TextBlock Text="Buscar" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="SearchBox"/>
+            </DockPanel>
+            <ProgressBar x:Name="LoadingBar" IsIndeterminate="True" Margin="0,8,0,0" Visibility="Collapsed"/>
+        </StackPanel>
+
+        <!-- Tarjetas -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="20,4,20,14">
+            <ItemsControl x:Name="Cards">
+                <ItemsControl.GroupStyle>
+                    <GroupStyle>
+                        <GroupStyle.HeaderTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" Foreground="{StaticResource Accent}" FontSize="12" FontWeight="SemiBold"
+                                           Margin="2,16,0,8"/>
+                            </DataTemplate>
+                        </GroupStyle.HeaderTemplate>
+                    </GroupStyle>
+                </ItemsControl.GroupStyle>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,8" BorderBrush="{Binding CardBorder}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="300"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                                    <WrapPanel>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource H2}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                        <Border Style="{StaticResource Pill}" BorderBrush="{Binding CurrentBrush}">
+                                            <TextBlock Text="{Binding CurrentLabel}" Foreground="{Binding CurrentBrush}" FontSize="11"/>
+                                        </Border>
+                                        <Border Style="{StaticResource Pill}" BorderBrush="{StaticResource Info}"
+                                                Visibility="{Binding PolicyManaged, Converter={StaticResource Bool2Vis}}">
+                                            <TextBlock Text="directiva de grupo" Foreground="{StaticResource Info}" FontSize="11"/>
+                                        </Border>
+                                        <Border Style="{StaticResource Pill}" BorderBrush="{StaticResource Warn}"
+                                                Visibility="{Binding HasEffect, Converter={StaticResource Bool2Vis}}">
+                                            <TextBlock Text="{Binding EffectText}" Foreground="{StaticResource Warn}" FontSize="11"/>
+                                        </Border>
+                                        <Border Style="{StaticResource Pill}" BorderBrush="{StaticResource Accent}"
+                                                Visibility="{Binding IsPending, Converter={StaticResource Bool2Vis}}">
+                                            <TextBlock Text="pendiente de aplicar" Foreground="{StaticResource Accent}" FontSize="11"/>
+                                        </Border>
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                    <TextBlock Text="{Binding Impact}" Style="{StaticResource MutedText}" Margin="0,4,0,0"
+                                               Visibility="{Binding HasImpact, Converter={StaticResource Bool2Vis}}"/>
+                                    <TextBlock Text="{Binding Note}" TextWrapping="Wrap" FontStyle="Italic" Foreground="{StaticResource Warn}" Margin="0,4,0,0"
+                                               Visibility="{Binding HasNote, Converter={StaticResource Bool2Vis}}"/>
+                                    <TextBlock Margin="0,6,0,0" Style="{StaticResource MonoText}">
+                                        <Run Text="{Binding Backend, Mode=OneWay}"/>
+                                        <Run Text="   "/>
+                                        <Run Text="{Binding DefaultText, Mode=OneWay}"/>
+                                    </TextBlock>
+                                    <Border Visibility="{Binding HasEditWarning, Converter={StaticResource Bool2Vis}}"
+                                            Background="{StaticResource BadBg}" BorderBrush="{StaticResource Bad}" BorderThickness="1"
+                                            CornerRadius="4" Padding="10,8" Margin="0,8,0,0">
+                                        <TextBlock Text="{Binding EditWarning}" TextWrapping="Wrap" Foreground="{StaticResource Bad}"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Editor según el tipo de ajuste -->
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" IsEnabled="{Binding Editable}">
+                                    <CheckBox Style="{StaticResource Switch}" IsChecked="{Binding ToggleValue, Mode=TwoWay}"
+                                              Content="{Binding SelectedOption.Label}" HorizontalAlignment="Left"
+                                              Visibility="{Binding IsToggle, Converter={StaticResource Bool2Vis}}"/>
+                                    <ComboBox ItemsSource="{Binding Options}" DisplayMemberPath="Label"
+                                              SelectedItem="{Binding SelectedOption, Mode=TwoWay}"
+                                              Visibility="{Binding IsChoice, Converter={StaticResource Bool2Vis}}"/>
+                                    <StackPanel Visibility="{Binding IsNumber, Converter={StaticResource Bool2Vis}}">
+                                        <TextBox Text="{Binding NumberText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FontFamily="{StaticResource Mono}"/>
+                                        <TextBlock Text="{Binding RangeText}" Style="{StaticResource MutedText}" FontSize="11" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                    <StackPanel Visibility="{Binding IsList, Converter={StaticResource Bool2Vis}}">
+                                        <TextBox Text="{Binding ListText, Mode=TwoWay}" AcceptsReturn="True" MinHeight="70" MaxHeight="160"
+                                                 VerticalScrollBarVisibility="Auto" FontFamily="{StaticResource Mono}"/>
+                                        <TextBlock Text="Uno por línea. Vacío = ninguno." Style="{StaticResource MutedText}" FontSize="11" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Barra de cambios pendientes -->
+        <Border x:Name="PendingBar" Grid.Row="2" Background="{StaticResource Panel}" BorderBrush="{StaticResource Accent}"
+                BorderThickness="0,1,0,0" Padding="20,10" Visibility="Collapsed">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="DiscardButton" Content="Descartar" Margin="0,0,8,0"/>
+                    <Button x:Name="ApplyButton" Content="Revisar y aplicar" Style="{StaticResource AccentButton}"/>
+                </StackPanel>
+                <TextBlock x:Name="PendingText" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

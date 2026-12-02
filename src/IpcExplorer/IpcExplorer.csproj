@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12</LangVersion>
+    <!-- ALPC, NPFS y las tablas de handles tienen layout de 64 bits: se fija x64. -->
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>IpcExplorer</RootNamespace>
+    <AssemblyName>IpcExplorerV2</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>2.0.0</Version>
+    <Product>IPC Explorer V2</Product>
+    <Description>Laboratorio de IPC y gestión de la pila SMB de Windows</Description>
+    <!-- NtApiDotNet se distribuye como netstandard2.0 y net461; evita el aviso si NuGet eligiera el segundo. -->
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Biblioteca gestionada de James Forshaw (la misma que usa el módulo NtObjectManager). -->
+    <PackageReference Include="NtApiDotNet" Version="1.1.33" />
+  </ItemGroup>
+
+</Project>

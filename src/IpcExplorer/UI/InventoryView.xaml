@@ -1,0 +1,22 @@
+<UserControl x:Class="IpcExplorer.UI.InventoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource Bg}" BorderBrush="{StaticResource Line}"
+                BorderThickness="0,0,0,1" Padding="16,8">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <CheckBox x:Name="ProbeBox" Content="Sondear pipes" IsChecked="True" Margin="0,0,18,0" VerticalAlignment="Center"
+                              ToolTip="Abre y cierra un handle de cliente (solo READ_CONTROL) una vez por pipe para leer dueño y DACL. Desmárcalo para observación 100 % pasiva."/>
+                    <TextBlock Text="Intervalo (s)" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBox x:Name="IntervalBox" Width="52" Text="3" HorizontalContentAlignment="Center" Margin="0,0,18,0"/>
+                    <CheckBox x:Name="PauseBox" Content="Pausar" Margin="0,0,18,0" VerticalAlignment="Center"/>
+                    <Button x:Name="RefreshButton" Content="Actualizar ahora"/>
+                </StackPanel>
+                <TextBlock VerticalAlignment="Center" Style="{StaticResource MutedText}"
+                           Text="Inventario en vivo y en solo lectura · altas en verde, bajas en rojo · doble clic abre el detalle · filtros por columna (!texto excluye)"/>
+            </DockPanel>
+        </Border>
+        <TabControl x:Name="InnerTabs"/>
+    </DockPanel>
+</UserControl>

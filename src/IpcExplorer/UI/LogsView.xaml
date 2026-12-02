@@ -1,0 +1,136 @@
+<UserControl x:Class="IpcExplorer.UI.LogsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="4"/>
+            <ColumnDefinition Width="460"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Log -->
+        <DockPanel Grid.Column="0">
+            <Border DockPanel.Dock="Top" Padding="16,12,16,8">
+                <StackPanel>
+                    <TextBlock Text="Registro de actividad" Style="{StaticResource H1}"/>
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,4,0,8"
+                               Text="Todo lo que hace la aplicación: comandos, cambios (valor anterior → nuevo), scripts de PowerShell y llamadas al SCM, errores. También se guarda en disco."/>
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <CheckBox x:Name="ShowDebug" Content="Mostrar detalle técnico (DEBUG)" VerticalAlignment="Center" Margin="12,0,12,0"/>
+                            <ComboBox x:Name="LevelFilter" Width="170"/>
+                            <Button x:Name="OpenLogs" Content="Abrir carpeta" Margin="8,0,0,0"/>
+                            <Button x:Name="ClearView" Content="Limpiar vista" Margin="8,0,0,0"/>
+                        </StackPanel>
+                        <TextBox x:Name="LogSearch"/>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+            <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Height="170">
+                <TextBox x:Name="LogDetail" IsReadOnly="True" BorderThickness="0" FontFamily="{StaticResource Mono}" FontSize="12"
+                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap" Padding="12,8"/>
+            </Border>
+            <DataGrid x:Name="LogGrid">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="HORA" Binding="{Binding TimeText}" Width="100"/>
+                    <DataGridTemplateColumn Header="NIVEL" Width="70">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding LevelText}" FontWeight="SemiBold">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding LevelText}" Value="OK">
+                                                    <Setter Property="Foreground" Value="{StaticResource Good}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding LevelText}" Value="AVISO">
+                                                    <Setter Property="Foreground" Value="{StaticResource Warn}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding LevelText}" Value="ERROR">
+                                                    <Setter Property="Foreground" Value="{StaticResource Bad}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding LevelText}" Value="INFO">
+                                                    <Setter Property="Foreground" Value="{StaticResource Info}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="ORIGEN" Binding="{Binding Source}" Width="120"/>
+                    <DataGridTextColumn Header="MENSAJE" Binding="{Binding Message}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch"/>
+
+        <!-- Copias, exportación y estado -->
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Padding="16,14">
+            <StackPanel>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Apariencia (estilo visual)" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,4,0,8"
+                                   Text="Elige el aspecto de toda la aplicación. El cambio se aplica al momento y se recuerda la próxima vez."/>
+                        <ComboBox x:Name="ThemeSelector" HorizontalAlignment="Left" MinWidth="240"/>
+                        <TextBlock x:Name="ThemeDesc" Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Copias de seguridad de la configuración" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,4,0,8"
+                                   Text="Cada vez que aplicas cambios se guarda el valor anterior de cada ajuste. Puedes volver atrás cualquier lote."/>
+                        <ListBox x:Name="BackupList" Height="210" Background="{StaticResource Bg}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Reason}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                                        <TextBlock Foreground="{StaticResource Muted}" FontSize="11">
+                                            <Run Text="{Binding Time, StringFormat={}{0:dd/MM/yyyy HH:mm:ss}, Mode=OneWay}"/>
+                                            <Run Text=" · "/>
+                                            <Run Text="{Binding Entries.Count, Mode=OneWay}"/>
+                                            <Run Text=" cambio(s)"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <WrapPanel Margin="0,8,0,0">
+                            <Button x:Name="UndoLast" Content="Deshacer el último cambio" Style="{StaticResource AccentButton}" Margin="0,0,8,6"/>
+                            <Button x:Name="RevertSelected" Content="Revertir seleccionada" Margin="0,0,8,6"/>
+                            <Button x:Name="ViewBackup" Content="Ver" Margin="0,0,8,6"/>
+                            <Button x:Name="ReloadBackups" Content="Recargar" Style="{StaticResource GhostButton}" Margin="0,0,0,6"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Exportar e importar configuración" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,4,0,8"
+                                   Text="Exporta a JSON el valor de los ~90 ajustes (sirve como informe o como plantilla). Importar compara el fichero con el sistema y aplica las diferencias, con confirmación."/>
+                        <WrapPanel>
+                            <Button x:Name="ExportButton" Content="Exportar a JSON" Margin="0,0,8,0"/>
+                            <Button x:Name="ImportButton" Content="Importar y aplicar…"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="ExportResult" Style="{StaticResource MonoText}" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Estado y privilegios" Style="{StaticResource H2}"/>
+                        <TextBlock x:Name="StatusText" Style="{StaticResource MonoText}" Margin="0,8,0,8"/>
+                        <Button x:Name="RelaunchButton" Content="Reiniciar como administrador" Style="{StaticResource AccentButton}" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

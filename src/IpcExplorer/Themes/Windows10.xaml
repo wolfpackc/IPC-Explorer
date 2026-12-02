@@ -1,0 +1,33 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Reutiliza TODOS los estilos y plantillas del tema oscuro y solo cambia la paleta y las fuentes.
+         Estilo claro inspirado en Windows 10 (blanco/gris, acento azul clásico). -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Dark.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <SolidColorBrush x:Key="Bg"         Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Panel"      Color="#F2F2F2"/>
+    <SolidColorBrush x:Key="PanelHi"    Color="#E9E9E9"/>
+    <SolidColorBrush x:Key="Line"       Color="#D1D1D1"/>
+    <SolidColorBrush x:Key="Text"       Color="#1F1F1F"/>
+    <SolidColorBrush x:Key="Muted"      Color="#5A5A5A"/>
+    <SolidColorBrush x:Key="Accent"     Color="#0078D7"/>
+    <SolidColorBrush x:Key="AccentDim"  Color="#CDE6F7"/>
+    <SolidColorBrush x:Key="Good"       Color="#107C10"/>
+    <SolidColorBrush x:Key="Bad"        Color="#E81123"/>
+    <SolidColorBrush x:Key="Warn"       Color="#B58500"/>
+    <SolidColorBrush x:Key="AddedBg"    Color="#DDF4E1"/>
+    <SolidColorBrush x:Key="RemovedBg"  Color="#FDE3E5"/>
+    <SolidColorBrush x:Key="SelectedBg" Color="#CDE6F7"/>
+    <SolidColorBrush x:Key="OnAccent"   Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="CtlBorder"  Color="#ADADAD"/>
+    <SolidColorBrush x:Key="GridLine"   Color="#E6E6E6"/>
+    <SolidColorBrush x:Key="Info"       Color="#0078D7"/>
+    <SolidColorBrush x:Key="BadBg"      Color="#FDE7E9"/>
+    <SolidColorBrush x:Key="WarnBg"     Color="#FFF8E1"/>
+    <SolidColorBrush x:Key="GoodBg"     Color="#DDF4E1"/>
+    <SolidColorBrush x:Key="InfoBg"     Color="#E5F1FB"/>
+    <FontFamily x:Key="AppFont">Segoe UI</FontFamily>
+    <FontFamily x:Key="Mono">Consolas, Cascadia Mono, Courier New</FontFamily>
+</ResourceDictionary>

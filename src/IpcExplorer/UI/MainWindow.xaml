@@ -1,0 +1,59 @@
+<Window x:Class="IpcExplorer.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="IPC Explorer V2" Width="1600" Height="940" MinWidth="1100" MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}"
+        FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True">
+    <Grid>
+        <DockPanel>
+            <!-- Cabecera -->
+            <Border DockPanel.Dock="Top" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}"
+                    BorderThickness="0,0,0,1" Padding="18,10">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border x:Name="RebootBadge" Style="{StaticResource Pill}" BorderBrush="{StaticResource Warn}"
+                                Background="{StaticResource WarnBg}" Visibility="Collapsed" Margin="0,0,10,0"
+                                ToolTip="Hay cambios aplicados que no surtirán efecto hasta reiniciar Windows.">
+                            <TextBlock Text="REINICIO DEL EQUIPO PENDIENTE" Foreground="{StaticResource Warn}" FontSize="11" FontWeight="SemiBold"/>
+                        </Border>
+                        <Button x:Name="RelaunchButton" Content="Reiniciar como administrador" Style="{StaticResource AccentButton}" Margin="0,0,10,0"/>
+                        <ToggleButton x:Name="FlowToggle" Content="Panel de flujo"
+                                      ToolTip="Muestra u oculta el mapa de flujo en vivo a la derecha, en cualquier pestaña"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="IPC" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Accent}"/>
+                        <TextBlock Text=" Explorer" FontSize="22" FontWeight="Light"/>
+                        <TextBlock Text=" V2" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource Muted}"/>
+                        <Border x:Name="AdminBadge" CornerRadius="3" Padding="8,2" Margin="18,0,0,0" VerticalAlignment="Center" BorderThickness="1">
+                            <TextBlock x:Name="AdminText" FontSize="11" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock x:Name="MachineText" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition x:Name="SideSplitterColumn" Width="0"/>
+                    <ColumnDefinition x:Name="SideColumn" Width="0"/>
+                </Grid.ColumnDefinitions>
+                <TabControl x:Name="Tabs" Grid.Column="0"/>
+                <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch"/>
+                <Border x:Name="SidePanel" Grid.Column="2" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0"/>
+            </Grid>
+        </DockPanel>
+
+        <!-- Capa de "trabajando…" -->
+        <Border x:Name="BusyOverlay" Background="#CC0B0E13" Visibility="Collapsed">
+            <Border Style="{StaticResource Card}" HorizontalAlignment="Center" VerticalAlignment="Center" Width="460" Padding="24,20">
+                <StackPanel>
+                    <TextBlock Text="Trabajando…" Style="{StaticResource H2}"/>
+                    <TextBlock x:Name="BusyText" Style="{StaticResource MutedText}" Margin="0,8,0,14"/>
+                    <ProgressBar IsIndeterminate="True"/>
+                </StackPanel>
+            </Border>
+        </Border>
+    </Grid>
+</Window>

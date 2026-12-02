@@ -1,0 +1,83 @@
+<UserControl x:Class="IpcExplorer.UI.RoleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="20,14,20,0">
+            <DockPanel>
+                <Button x:Name="RefreshRoleButton" DockPanel.Dock="Right" Content="Releer" VerticalAlignment="Top"/>
+                <StackPanel>
+                    <TextBlock Text="Rol del equipo en SMB" Style="{StaticResource H1}"/>
+                    <TextBlock Style="{StaticResource MutedText}" Margin="0,4,0,0" MaxWidth="1000" HorizontalAlignment="Left"
+                               Text="Decide si este equipo es servidor SMB (comparte), cliente SMB (accede a otros), ambas cosas o ninguna. Un perfil cambia de una vez servicios, tipos de inicio, firewall y NetBIOS; debajo puedes ajustar cada servicio y driver por separado."/>
+                </StackPanel>
+            </DockPanel>
+
+            <!-- Rol actual -->
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Left" Width="260">
+                        <TextBlock Text="ROL ACTUAL" Foreground="{StaticResource Muted}" FontSize="11"/>
+                        <TextBlock x:Name="RoleText" FontSize="22" FontWeight="SemiBold" Foreground="{StaticResource Accent}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <UniformGrid Columns="4" Rows="1">
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock Text="Servidor (LanmanServer)" Foreground="{StaticResource Muted}" FontSize="11"/>
+                            <TextBlock x:Name="ServerState" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock Text="Estación de trabajo" Foreground="{StaticResource Muted}" FontSize="11"/>
+                            <TextBlock x:Name="WorkstationState" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,12,0">
+                            <TextBlock Text="Firewall · compartir archivos" Foreground="{StaticResource Muted}" FontSize="11"/>
+                            <TextBlock x:Name="FirewallState" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="NetBIOS sobre TCP/IP" Foreground="{StaticResource Muted}" FontSize="11"/>
+                            <TextBlock x:Name="NetbiosState" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </DockPanel>
+            </Border>
+
+            <!-- Perfiles -->
+            <TextBlock Text="PERFILES" Foreground="{StaticResource Accent}" FontSize="12" FontWeight="SemiBold" Margin="2,16,0,8"/>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <ItemsControl x:Name="Profiles">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Width="268" Margin="0,0,10,6" BorderBrush="{Binding Border}">
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Bottom" Content="Aplicar perfil" Margin="0,10,0,0" Tag="{Binding}"
+                                            Click="OnApplyProfile" HorizontalAlignment="Left"/>
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <Border DockPanel.Dock="Right" Style="{StaticResource Pill}" BorderBrush="{Binding Border}" Margin="6,0,0,0">
+                                                <TextBlock Text="{Binding RiskText}" FontSize="10.5" Foreground="{Binding Border}"/>
+                                            </Border>
+                                            <TextBlock Text="{Binding Name}" Style="{StaticResource H2}" TextWrapping="Wrap"/>
+                                        </DockPanel>
+                                        <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                        <TextBlock Text="{Binding Details}" Style="{StaticResource MutedText}" FontSize="11.5" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+
+        <Border x:Name="PanelHost" Grid.Row="1" Margin="0,4,0,0"/>
+    </Grid>
+</UserControl>
